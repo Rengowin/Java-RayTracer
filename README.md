@@ -1,3 +1,4 @@
+<img width="1280" height="961" alt="UnlitRendering" src="https://github.com/user-attachments/assets/4b2c172b-2566-4338-bc67-8aadbcc836fe" />
 # Java Ray Tracer
 
 > This README is provided in English first, followed by a German version below.
@@ -198,3 +199,9 @@ Beispiel:
 
 ```bash
 java -jar Java-RayTracer.jar
+
+```
+Das bild mit Unlit Rendering
+
+<img width="1280" height="961" alt="UnlitRendering" src="https://github.com/user-attachments/assets/e54fd59a-b184-4b4f-b06d-b6469ea12bcc" />
+
