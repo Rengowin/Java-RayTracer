@@ -13,6 +13,9 @@ public class RayTracer {
 
     static int depth = 3;
 
+    // this was added with ai so that i can make fast a picture without the my raytracer since someone suggested at the gameground Berlin 2026
+    static final boolean UNLIT = true;
+
     static boolean useFog = true;
     static float fogDensity = 0.005f;
 
@@ -201,6 +204,13 @@ public class RayTracer {
 
         if (hit == null) {
             return skyColor;
+        }
+
+        // Unlit rendering for visual comparison
+        // this was added with ai so that i can make fast a picture without the my raytracer since someone suggested at the gameground Berlin 2026
+        if (UNLIT) {
+            Material material = hit.object.getMaterialAt(hit.position);
+            return material != null ? material.albedo : new Vec3(0.0f);
         }
 
         Vec3 indirectLight = indirectBounce(
