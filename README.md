@@ -1,4 +1,3 @@
-<img width="1280" height="961" alt="UnlitRendering" src="https://github.com/user-attachments/assets/4b2c172b-2566-4338-bc67-8aadbcc836fe" />
 # Java Ray Tracer
 
 > This README is provided in English first, followed by a German version below.
@@ -11,6 +10,15 @@ The project evolved from a simple recursive ray tracer into a renderer featuring
 ## Preview
 
 <img width="1917" height="1107" alt="FinalImageOfTheRayTracerProjekt" src="https://github.com/user-attachments/assets/33bee32f-150b-475c-97b3-ed99f63374b0" />
+
+### Rendering Comparison
+
+| Unlit Rendering (Primary Rays Only) | Full Path-Traced Rendering |
+| :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/e54fd59a-b184-4b4f-b06d-b6469ea12bcc" alt="Unlit rendering" width="480" /> | <img src="https://github.com/user-attachments/assets/33bee32f-150b-475c-97b3-ed99f63374b0" alt="Full path-traced rendering" width="480" /> |
+
+Both images show the same scene with the same geometry and materials. The unlit mode evaluates only the base material colors at primary ray intersections. Lighting, shadows, reflections, refractions, indirect lighting, ambient occlusion and fog are omitted; the procedural sky remains visible.
+
 
 ## Features
 
@@ -49,14 +57,16 @@ The project evolved from a simple recursive ray tracer into a renderer featuring
 
 ## Performance
 
-Rendering a 1024×768 image:
+Approximate render times observed during development:
 
 | Version | Time |
 |---------|------:|
 | Initial implementation | ~6 min |
 | Final implementation | ~1 min 25 s |
 
-The final version renders the scene significantly faster while also using improved lighting and a higher number of shadow rays.
+Multithreading was already present in the earlier implementation. Later optimizations included bounding spheres, distance-only intersection tests and cached transform calculations.
+
+These timings are approximate historical observations. Resolution, sampling settings and lighting complexity may differ between versions, so they illustrate development progress rather than a controlled benchmark.
 
 ## Development Progress
 
@@ -83,7 +93,7 @@ The final version renders the scene significantly faster while also using improv
 - Java 21 or later
 
 ### Run from the release
-If you downloaded the release ZIP, extract it and run:
+Download the ZIP from [GitHub Releases](https://github.com/Rengowin/Java-RayTracer/releases), extract it and run:
 
 - **Windows:** double-click the included `.bat` file, or run the `.jar` manually
 - **Other systems:** run the `.jar` with Java 21
@@ -111,6 +121,15 @@ Das Projekt hat sich von einem einfachen rekursiven Raytracer zu einem Renderer 
 ## Vorschau
 
 <img width="1917" height="1107" alt="FinalImageOfTheRayTracerProjekt" src="https://github.com/user-attachments/assets/33bee32f-150b-475c-97b3-ed99f63374b0" />
+
+### Rendering-Vergleich
+
+| Unlit Rendering (Primary Rays Only) | Vollständig beleuchtetes Path-Tracing-Rendering |
+| :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/e54fd59a-b184-4b4f-b06d-b6469ea12bcc" alt="Unlit rendering" width="480" /> | <img src="https://github.com/user-attachments/assets/33bee32f-150b-475c-97b3-ed99f63374b0" alt="Full path-traced rendering" width="480" /> |
+
+Beide Bilder zeigen dieselbe Szene mit derselben Geometrie und denselben Materialien. Im Unlit-Modus werden nur die Materialgrundfarben an den primären Strahltreffern ausgewertet. Beleuchtung, Schatten, Reflexionen, Lichtbrechung, indirekte Beleuchtung, Ambient Occlusion und Nebel entfallen; der prozedurale Himmel bleibt erhalten.
+
 
 ## Features
 
@@ -149,14 +168,16 @@ Das Projekt hat sich von einem einfachen rekursiven Raytracer zu einem Renderer 
 
 ## Performance
 
-Rendering eines Bildes mit 1024×768 Pixeln:
+Ungefähre Renderzeiten während der Entwicklung:
 
 | Version | Zeit |
 |---------|------:|
 | Erste Implementierung | ~6 Min |
 | Finale Implementierung | ~1 Min 25 s |
 
-Die finale Version rendert die Szene deutlich schneller und verwendet gleichzeitig eine verbesserte Beleuchtung sowie eine höhere Anzahl an Schattenstrahlen.
+Multithreading war bereits in der früheren Implementierung vorhanden. Spätere Optimierungen umfassten Bounding Spheres, Distance-only Intersection Tests und das Zwischenspeichern von Transformationsberechnungen.
+
+Die Zeiten sind ungefähre historische Beobachtungen. Auflösung, Sampling-Einstellungen und Beleuchtungskomplexität können sich zwischen den Versionen unterscheiden. Die Angaben veranschaulichen daher den Entwicklungsfortschritt und sind kein kontrollierter Benchmark.
 
 ## Entwicklungsverlauf
 
@@ -190,7 +211,7 @@ Die finale Version rendert die Szene deutlich schneller und verwendet gleichzeit
 - Java 21 oder höher
 
 ### Starten über die Release-Version
-Wenn du die Release-ZIP heruntergeladen hast, entpacke sie zuerst.
+Lade die ZIP-Datei unter [GitHub Releases](https://github.com/Rengowin/Java-RayTracer/releases) herunter und entpacke sie.
 
 - **Windows:** Die enthaltene `.bat`-Datei starten
 - **Andere Systeme:** Die `.jar`-Datei mit Java 21 ausführen
@@ -199,9 +220,4 @@ Beispiel:
 
 ```bash
 java -jar Java-RayTracer.jar
-
 ```
-Das bild mit Unlit Rendering
-
-<img width="1280" height="961" alt="UnlitRendering" src="https://github.com/user-attachments/assets/e54fd59a-b184-4b4f-b06d-b6469ea12bcc" />
-
